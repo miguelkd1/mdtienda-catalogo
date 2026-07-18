@@ -9,5 +9,10 @@ export const CONFIG = {
   /** Mensaje desde la página de detalle con talla seleccionada */
   whatsappProductMessage: ({ name, price, talla, url }) =>
     `Hola me interesa mas informacion sobre el producto ${url} *${name}* con valor *${price}* en la talla *${talla}*`,
-  strapiUrl: import.meta.env.VITE_STRAPI_URL || "https://api.mdtienda.store",
+  /**
+   * Base URL de la API.
+   * Vacío = misma origen (Vercel /api → Neon).
+   * En local puedes apuntar a https://mdtienda.store o correr `vercel dev`.
+   */
+  strapiUrl: import.meta.env.VITE_STRAPI_URL ?? "",
 }
